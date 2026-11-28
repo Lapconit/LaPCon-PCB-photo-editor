@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-text="app">
+</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header>
+<strong>
+<span data-text="app">
+</span>
+</strong>
+<button id="open">
+<span data-text="open">
+</span>
+</button>
+<button id="save" class="primary">
+<span data-text="saveProject">
+</span>
+</button>
+<button id="png">
+<span data-text="exportPng">
+</span>
+</button>
+<input id="file" type="file" hidden accept="image/*,.pcbp">
+<select id="language" data-aria-label="language">
+</select>
+</header>
+<nav>
+<button data-mode="trace">
+<span data-text="trace">
+</span>
+</button>
+<button data-mode="note">
+<span data-text="note">
+</span>
+</button>
+<span style="display:inline-flex;align-items:center;gap:8px">
+<button id="finish" aria-describedby="drawHint">
+<span data-text="finish">
+</span>
+</button>
+<small id="drawHint" hidden>
+<span data-text="undoSegment">
+</span>
+</small>
+</span>
+<button hidden id="insert">
+<span data-text="addVertex">
+</span>
+</button>
+<button hidden id="remove">
+<span data-text="removeVertex">
+</span>
+</button>
+<button id="erase">
+<span data-text="erase">
+</span>
+</button>
+<button hidden id="edit">
+<span data-text="edit">
+</span>
+</button>
+<label>
+<span data-text="color">
+</span> <input id="color" type="color" value="#ffcc63">
+</label>
+<label>
+<span data-text="width">
+</span> <input id="width" type="number" min="1" max="150" value="18"> <span data-text="px"></span> <svg width="45" height="32" data-aria-label="widthPreview">
+<path id="sampleWidth" d="M2 16H43"/>
+</svg>
+</label>
+<button id="measure">
+<span data-text="measure">
+</span>
+</button>
+<button id="hide" aria-pressed="false">
+<span data-text="hide">
+</span>
+</button>
+<button id="fit">
+<span data-text="fit">
+</span>
+</button>
+</nav>
+<main>
+<button id="emptyOpen" data-text="empty">
+</button>
+<canvas id="board" data-aria-label="canvas">
+</canvas>
+<div id="palette" hidden>
+<label>
+<span data-text="ink">
+</span> <input id="ink" type="color">
+</label> <label>
+<span data-text="paper">
+</span> <input id="paper" type="color">
+</label> <label>
+<span data-text="family">
+</span> <select id="family">
+<option value="system-ui" data-text="system">
+</option>
+<option value="Arial" data-text="fontArial">
+</option>
+<option value="Verdana" data-text="fontVerdana">
+</option>
+<option value="Georgia" data-text="fontGeorgia">
+</option>
+<option value="Courier New" data-text="fontCourier">
+</option>
+</select>
+</label> <label>
+<span data-text="size">
+</span> <input id="fontSize" type="number" min="1" max="999" step="1"> <span data-text="px"></span>
+</label>
+</div>
+<span id="gestureHint" role="tooltip" hidden>
+</span>
+<div id="traceMenu" hidden>
+<button id="gestureAction">
+</button> <button id="resume">
+<span data-text="resume">
+</span>
+</button>
+</div>
+</main>
+<footer>
+<span id="hint" role="status">
+</span>
+<span id="fileStatus" role="status">
+</span>
+<span id="info">
+</span>
+</footer>
+<dialog id="switchDialog" aria-labelledby="switchTitle">
+<form method="dialog">
+<p id="switchTitle">
+</p>
+<button value="save" class="primary">
+<span data-text="save">
+</span>
+</button> <button value="discard">
+<span data-text="discard">
+</span>
+</button> <button value="cancel" autofocus>
+<span data-text="cancel">
+</span>
+</button>
+</form>
+</dialog>
+<dialog id="noteDialog">
+<form method="dialog">
+<label for="noteText">
+<span data-text="text">
+</span>
+</label>
+<textarea id="noteText" data-placeholder="newline" rows="3" maxlength="1000" required>
+</textarea>
+<button value="cancel" formnovalidate>
+<span data-text="cancel">
+</span>
+</button> <button value="ok" class="primary">
+<span data-text="ok">
+</span>
+</button>
+</form>
+</dialog>
+<script src="lang/en.js">
+</script>
+<script src="lang/pl.js">
+</script>
+<script src="i18n.js">
+</script>
+<script src="editor.js">
+</script>
+</body>
+</html>

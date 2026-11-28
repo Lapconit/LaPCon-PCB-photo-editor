@@ -1,0 +1,4 @@
+*.pcbp
+*.pcbproj
+Thumbs.db
+.DS_Store
